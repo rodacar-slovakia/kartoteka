@@ -159,7 +159,7 @@ function list(){
  if(flt==='warn')L=L.filter(f=>worst(f).c==='warn');
  if(flt==='full')L=L.filter(f=>f.pilot);
  app.innerHTML=(L.length?'':'<p class="empty">Nič sa nenašlo.</p>')+L.map(f=>{const w=worst(f),n=(f.stroje||[]).length;
-  return `<a class="firm" href="#f-${esc(f.id)}"><span><span class="fn">${esc(f.nazov)}</span><br><span class="sub">${n} ${n===1?'stroj':n<5?'stroje':'strojov'}${f.pilot?' · <span class="tag">úplná karta</span>':''}</span></span><span class="pill ${w.c}">${esc(w.t)}</span></a>`}).join('');
+  return `<a class="firm" href="#f-${esc(f.id)}"><span><span class="fn">${esc(f.nazov)}</span><br><span class="sub">${n} ${n===1?'stroj':n<5?'stroje':'strojov'}</span>${(w.c==='bad'||w.c==='warn')?`<br><span class="sub">${f.posl_upozornenie?'Posledné upozornenie: '+dfmt(f.posl_upozornenie):'Zatiaľ neupozornená'}</span>`:''}</span><span class="pill ${w.c}">${esc(w.t)}</span></a>`}).join('');
 }
 
 function firm(f){
