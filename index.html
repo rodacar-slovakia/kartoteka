@@ -176,7 +176,7 @@ function firm(f){
  ${f.pilot?'':'<p class="note">Zatiaľ základná karta z evidencie STK. Úplné údaje (štítky, diely, CP, história) doplní Claude.</p>'}</div>
  <h3>Stroje</h3><div class="grid">${(f.stroje||[]).map((m,i)=>{const s=stk(m.stk_do);
   return `<a class="mach" href="#s-${esc(f.id)}-${i}">${m.stitok&&m.stitok.id?img(m.stitok.id,'Štítok','th'):'<span class="th">bez fotky štítku</span>'}<span><b>${esc(m.nazov)}</b><br><span class="sub">${esc([m.pohon,m.vc?'v. č. '+m.vc:'',m.rok].filter(Boolean).join(' · '))}</span><br><span class="pill ${s.c}">${esc(s.t)}</span></span></a>`}).join('')}</div>
- <div class="card"><h3>História</h3>${H.length?`<ul class="tl">${H.map(h=>`<li><span class="d">${dfmt(h.datum)}</span><span>${h.smer==='in'?'<span class="in">Prišlo: </span>':''}${esc(h.text)}${h.stroj?` <span class="tag">${esc(h.stroj)}</span>`:''}</span></li>`).join('')}</ul>`:'<p class="empty">Zatiaľ bez záznamov.</p>'}
+ <div class="card"><h3>História komunikácie</h3>${H.length?`<ul class="tl">${H.map(h=>`<li><span class="d">${dfmt(h.datum)}</span><span>${h.smer==='in'?'<span class="in">Prišlo: </span>':''}${esc(h.text)}${h.stroj?` <span class="tag">${esc(h.stroj)}</span>`:''}</span></li>`).join('')}</ul>`:'<p class="empty">Zatiaľ bez záznamov.</p>'}
  ${canEdit?`<form class="add" id="addH"><input type="date" name="d" required value="${new Date().toISOString().slice(0,10)}"><input name="t" required placeholder="Nový záznam, napr. Telefonát – chce STK v januári"><button class="btn p">Pridať</button></form>`:''}</div>`;
  const fm=document.getElementById('addH');
  if(fm)fm.onsubmit=async e=>{e.preventDefault();const b=fm.querySelector('button');b.disabled=true;
