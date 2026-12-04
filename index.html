@@ -169,6 +169,8 @@ function list(){
   return `<a class="firm" href="#f-${esc(f.id)}"><span><span class="fn">${esc(f.nazov)}</span><br><span class="sub">${n} ${n===1?'stroj':n<5?'stroje':'strojov'}</span>${(w.c==='bad'||w.c==='warn')?`<br><span class="sub">${f.posl_upozornenie?'Posledné upozornenie: '+dfmt(f.posl_upozornenie):'Zatiaľ neupozornená'}</span>`:''}</span><span class="pill ${w.c}">${esc(w.t)}</span></a>`}).join('');
 }
 
+const pdfA=id=>false&&id?` <a href="/_blob/${encodeURIComponent(id)}" target="_blank" rel="noopener">PDF</a>`:'';
+function cpTab(L){return L&&L.length?`<table class="stack"><thead><tr><th>Dátum</th><th>Ponuka</th><th>Suma bez DPH</th><th>Stav</th></tr></thead><tbody>${[...L].sort((a,b)=>String(b.datum).localeCompare(a.datum)).map(c=>`<tr><td>${dfmt(c.datum)}</td><td>${esc(c.popis)}${pdfA(c.pdf)}</td><td class="n">${eur(c.suma)}</td><td>${esc(c.stav||'')}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Zatiaľ žiadna.</p>'}
 function firm(f){
  const kont=(f.kontakty||[]).map(k=>`<li><b>${esc(k.meno)}</b>${k.funkcia?' – '+esc(k.funkcia):''}<br><span class="sub">${esc([k.email,k.tel].filter(Boolean).join(' · '))}</span></li>`).join('');
  const mails=(f.emaily||[]).filter(e=>!(f.kontakty||[]).some(k=>norm(k.email)===norm(e)));
@@ -183,6 +185,7 @@ function firm(f){
  ${f.pilot?'':'<p class="note">Zatiaľ základná karta z evidencie STK. Úplné údaje (štítky, diely, CP, história) doplní Claude.</p>'}</div>
  <h3>Stroje</h3><div class="grid">${(f.stroje||[]).map((m,i)=>{const s=(!m.stk_do&&rocny(m))||stk(m.stk_do);
   return `<a class="mach" href="#s-${esc(f.id)}-${i}">${m.stitok&&m.stitok.id?img(m.stitok.id,'Štítok','th'):'<span class="th">bez fotky štítku</span>'}<span><b>${esc(m.nazov)}</b><br><span class="sub">${esc([m.pohon,m.vc?'v. č. '+m.vc:'',m.rok].filter(Boolean).join(' · '))}</span><br><span class="pill ${s.c}">${esc(s.t)}</span></span></a>`}).join('')}</div>
+ ${(f.cp||[]).length?`<div class="card"><h3>Cenové ponuky firmy</h3><p class="sub">Ponuky, ktoré sa nedali priradiť ku konkrétnemu stroju. Stav je odhad podľa e-mailov.</p>${cpTab(f.cp)}</div>`:''}
  <div class="card"><h3>História komunikácie</h3>${H.length?`<ul class="tl">${H.map(h=>`<li><span class="d">${dfmt(h.datum)}</span><span>${h.smer==='in'?'<span class="in">Prišlo: </span>':''}${esc(h.text)}${h.stroj?` <span class="tag">${esc(h.stroj)}</span>`:''}</span></li>`).join('')}</ul>`:'<p class="empty">Zatiaľ bez záznamov.</p>'}
  ${canEdit?`<form class="add" id="addH"><input type="date" name="d" required value="${new Date().toISOString().slice(0,10)}"><input name="t" required placeholder="Nový záznam, napr. Telefonát – chce STK v januári"><button class="btn p">Pridať</button></form>`:''}</div>`;
  const fm=document.getElementById('addH');
@@ -204,7 +207,7 @@ function mach(f,i){
  <div class="card"><h3>Fotky</h3>${(m.fotky||[]).length?`<div class="gal">${m.fotky.map(p=>`<figure>${img(p.id,p.popis,'zz')}<figcaption>${esc(p.popis||'')}</figcaption></figure>`).join('')}</div>`:'<p class="empty">Žiadne ďalšie fotky.</p>'}
  ${canEdit&&assets?`<div class="row" style="margin-top:8px"><label class="btn">Pridať fotku<input type="file" accept="image/*" id="up" hidden></label><label><input type="checkbox" id="asSt" style="width:auto"> je to štítok</label><span class="sub" id="upS"></span></div>`:''}</div>
  <div class="card"><h3>Protokoly a dokumenty</h3>${(m.protokoly||[]).length?`<ul>${m.protokoly.map(p=>`<li>${esc(p.nazov)}<br><span class="path">${esc(String(p.cesta||'').replace(/^STK\\(20\d\d)\\/,'STK archív\\$1\\'))}</span></li>`).join('')}</ul>`:'<p class="empty">Zatiaľ nič.</p>'}</div>
- <div class="card"><h3>Cenové ponuky</h3>${(m.cp||[]).length?`<table class="stack"><thead><tr><th>Dátum</th><th>Ponuka</th><th>Suma bez DPH</th><th>Stav</th></tr></thead><tbody>${[...m.cp].sort((a,b)=>String(b.datum).localeCompare(a.datum)).map(c=>`<tr><td>${dfmt(c.datum)}</td><td>${esc(c.popis)}</td><td class="n">${eur(c.suma)}</td><td>${esc(c.stav||'')}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Zatiaľ žiadna.</p>'}</div>
+ <div class="card"><h3>Cenové ponuky</h3>${cpTab(m.cp)}</div>
  <div class="card"><h3>Náhradné diely a náplne</h3>${kats.length?kats.map(k=>`<p style="margin:10px 0 4px"><b>${esc(k)}</b></p><table class="stack dl"><colgroup><col class="a"><col class="b"><col class="c"><col class="d">${canEdit?'<col class="d">':''}<col></colgroup><thead><tr><th>Diel</th><th>Kód</th><th>Kde objednať</th><th>Cena v CP</th>${canEdit?'<th>Nákup</th>':''}<th>Pozn.</th></tr></thead><tbody>${m.diely.map((d,j)=>[d,j]).filter(([d])=>(d.kat||'Iné')===k).map(([d,j])=>`<tr><td>${esc(d.nazov)}${d.mnozstvo?` <span class="sub">(${esc(d.mnozstvo)})</span>`:''}</td><td>${esc(d.kod||'')}</td><td>${esc(d.dodavatel||'')}</td><td class="n">${eur(d.cena_cp)}</td>${canEdit?`<td class="n">${eur((nk[i+'-'+j]||{}).cena)}</td>`:''}<td>${esc(d.pozn||'')}</td></tr>`).join('')}</tbody></table>`).join(''):'<p class="empty">Zatiaľ nezapísané.</p>'}</div>
  <div class="card"><h3>Servisná história stroja</h3>${(m.servis||[]).length?`<ul class="tl">${[...m.servis].sort((a,b)=>String(b.datum).localeCompare(a.datum)).map(h=>`<li><span class="d">${dfmt(h.datum)}</span><span>${h.druh?`<span class="tag">${esc(h.druh)}</span> `:''}${esc(h.druh&&String(h.text).startsWith(h.druh+' – ')?String(h.text).slice(h.druh.length+3).replace(/^./,c=>c.toUpperCase()):h.text)}</span></li>`).join('')}</ul>`:'<p class="empty">Zatiaľ nezapísaná.</p>'}</div>`;
  const up=document.getElementById('up');
@@ -216,7 +219,7 @@ function mach(f,i){
 
 function shrink(file){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):ko(),'image/jpeg',.8);URL.revokeObjectURL(im.src)};im.onerror=ko;im.src=URL.createObjectURL(file)})}
 function alert2(t){stav.textContent=t}
-function dopl(f){const D=(DOPL[f.id]||{}).stroje;if(!D)return f;return{...f,stroje:(f.stroje||[]).map((m,i)=>{const x=D[i];if(!x||x.nazov!==m.nazov)return m;const{nazov,...r}=x;return{...m,...r}})}}
+function dopl(f){const X=DOPL[f.id]||{},D=X.stroje;if(X.cp)f={...f,cp:X.cp};if(!D)return f;return{...f,stroje:(f.stroje||[]).map((m,i)=>{const x=D[i];if(!x||x.nazov!==m.nazov)return m;const{nazov,...r}=x;return{...m,...r}})}}
 function refresh(){FIRMY=RAW.map(dopl);
  const st=FIRMY.flatMap(f=>f.stroje||[]),bad=st.filter(m=>stk(m.stk_do).c==='bad').length,warn=st.filter(m=>stk(m.stk_do).c==='warn').length;
  stav.textContent=`${FIRMY.length} firiem · ${st.length} strojov · ${bad} po termíne · ${warn} do 30 dní`;route()}
