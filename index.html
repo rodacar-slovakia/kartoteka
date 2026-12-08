@@ -115,10 +115,17 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.iv)},key,b64(d.ct));
   const data=JSON.parse(new TextDecoder().decode(pt));
-  window.FOTO=data.foto||{};
+  window.FOTO=data.foto||{};window.DOKY=data.doky||{};window.DKEY=key;
   const docs=data.firmy.map(f=>({id:f.id,data:()=>f}));
   const db={collection:n=>({onSnapshot:(cb,err)=>{cb({docs:n==='firmy'?docs:[]});const s=document.getElementById('stav');if(s)s.textContent+=' · aktualizované '+data.aktualizovane}})};
   window.claude={use:async k=>k==='db'?db:k==='user'?{canEdit:async()=>false}:null};
+  document.addEventListener('click',async e=>{const a=e.target.closest('a[data-dok]');if(!a)return;e.preventDefault();
+   const n=a.dataset.n||'dokument',pdf=/\.pdf$/i.test(n),w=pdf?window.open('','_blank'):null,t=a.textContent;a.textContent='Otváram…';
+   try{const r=await fetch('dok/'+a.dataset.dok+'.bin',{cache:'no-cache'});const buf=new Uint8Array(await r.arrayBuffer());
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},window.DKEY,buf.slice(12));
+    const u=URL.createObjectURL(new Blob([pt],{type:pdf?'application/pdf':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    if(w)w.location=u;else{const x=document.createElement('a');x.href=u;x.download=n;document.body.appendChild(x);x.click();x.remove()}
+    setTimeout(()=>URL.revokeObjectURL(u),60000)}catch(err){if(w)w.close();alert('Dokument sa nepodarilo otvoriť.')}a.textContent=t});
   document.getElementById('gate').remove();
   window.START();
  }
@@ -169,7 +176,11 @@ function list(){
   return `<a class="firm" href="#f-${esc(f.id)}"><span><span class="fn">${esc(f.nazov)}</span><br><span class="sub">${n} ${n===1?'stroj':n<5?'stroje':'strojov'}</span>${(w.c==='bad'||w.c==='warn')?`<br><span class="sub">${f.posl_upozornenie?'Posledné upozornenie: '+dfmt(f.posl_upozornenie):'Zatiaľ neupozornená'}</span>`:''}</span><span class="pill ${w.c}">${esc(w.t)}</span></a>`}).join('');
 }
 
-const pdfA=id=>false&&id?` <a href="/_blob/${encodeURIComponent(id)}" target="_blank" rel="noopener">PDF</a>`:'';
+const fnm=s=>String(s||'dokument').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,80);
+const DTYP=['STK','LPG','CP','Objednávka','Diely','Iné'];
+function dokTab(L){if(!L||!L.length)return'<p class="empty">Zatiaľ nič.</p>';const S=[...L].sort((a,b)=>(DTYP.indexOf(a.typ)+1||9)-(DTYP.indexOf(b.typ)+1||9)||String(b.datum||'').localeCompare(a.datum||''));
+ return `<table class="stack"><thead><tr><th>Druh</th><th>Dokument</th><th>Dátum</th><th>Súbory</th></tr></thead><tbody>${S.map(d=>`<tr><td><span class="tag">${esc(d.typ||'Iné')}</span></td><td>${esc(d.nazov)}</td><td>${dfmt(d.datum)}</td><td>${d.pdf&&(window.DOKY||{})[d.pdf]?`<a class="btn" href="#" data-dok="${esc(d.pdf)}" data-n="${esc(fnm(d.nazov))}.pdf">PDF</a> `:''}${d.docx&&(window.DOKY||{})[d.docx]?`<a class="btn" href="#" data-dok="${esc(d.docx)}" data-n="${esc(fnm(d.nazov))}.docx">Word</a>`:''}</td></tr>`).join('')}</tbody></table>`}
+const pdfA=id=>id&&(window.DOKY||{})[id]?` <a href="#" data-dok="${esc(id)}" data-n="cenova_ponuka.pdf">PDF</a>`:'';
 function cpTab(L){return L&&L.length?`<table class="stack"><thead><tr><th>Dátum</th><th>Ponuka</th><th>Suma bez DPH</th><th>Stav</th></tr></thead><tbody>${[...L].sort((a,b)=>String(b.datum).localeCompare(a.datum)).map(c=>`<tr><td>${dfmt(c.datum)}</td><td>${esc(c.popis)}${pdfA(c.pdf)}</td><td class="n">${eur(c.suma)}</td><td>${esc(c.stav||'')}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Zatiaľ žiadna.</p>'}
 function firm(f){
  const kont=(f.kontakty||[]).map(k=>`<li><b>${esc(k.meno)}</b>${k.funkcia?' – '+esc(k.funkcia):''}<br><span class="sub">${esc([k.email,k.tel].filter(Boolean).join(' · '))}</span></li>`).join('');
@@ -206,7 +217,7 @@ function mach(f,i){
  ${m.poznamka?`<p class="note" style="margin-top:10px">${esc(m.poznamka)}</p>`:''}</div></div></div>
  <div class="card"><h3>Fotky</h3>${(m.fotky||[]).length?`<div class="gal">${m.fotky.map(p=>`<figure>${img(p.id,p.popis,'zz')}<figcaption>${esc(p.popis||'')}</figcaption></figure>`).join('')}</div>`:'<p class="empty">Žiadne ďalšie fotky.</p>'}
  ${canEdit&&assets?`<div class="row" style="margin-top:8px"><label class="btn">Pridať fotku<input type="file" accept="image/*" id="up" hidden></label><label><input type="checkbox" id="asSt" style="width:auto"> je to štítok</label><span class="sub" id="upS"></span></div>`:''}</div>
- <div class="card"><h3>Protokoly a dokumenty</h3>${(m.protokoly||[]).length?`<ul>${m.protokoly.map(p=>`<li>${esc(p.nazov)}<br><span class="path">${esc(String(p.cesta||'').replace(/^STK\\(20\d\d)\\/,'STK archív\\$1\\'))}</span></li>`).join('')}</ul>`:'<p class="empty">Zatiaľ nič.</p>'}</div>
+ <div class="card"><h3>Dokumenty</h3>${dokTab(m.dokumenty)}${(m.protokoly||[]).length?`<p class="sub" style="margin:12px 0 0">Súbory na PC:</p><ul>${m.protokoly.map(p=>`<li>${esc(p.nazov)}<br><span class="path">${esc(String(p.cesta||'').replace(/^STK\\(20\d\d)\\/,'STK archív\\$1\\'))}</span></li>`).join('')}</ul>`:'<p class="empty">Zatiaľ nič.</p>'}</div>
  <div class="card"><h3>Cenové ponuky</h3>${cpTab(m.cp)}</div>
  <div class="card"><h3>Náhradné diely a náplne</h3>${kats.length?kats.map(k=>`<p style="margin:10px 0 4px"><b>${esc(k)}</b></p><table class="stack dl"><colgroup><col class="a"><col class="b"><col class="c"><col class="d">${canEdit?'<col class="d">':''}<col></colgroup><thead><tr><th>Diel</th><th>Kód</th><th>Kde objednať</th><th>Cena v CP</th>${canEdit?'<th>Nákup</th>':''}<th>Pozn.</th></tr></thead><tbody>${m.diely.map((d,j)=>[d,j]).filter(([d])=>(d.kat||'Iné')===k).map(([d,j])=>`<tr><td>${esc(d.nazov)}${d.mnozstvo?` <span class="sub">(${esc(d.mnozstvo)})</span>`:''}</td><td>${esc(d.kod||'')}</td><td>${esc(d.dodavatel||'')}</td><td class="n">${eur(d.cena_cp)}</td>${canEdit?`<td class="n">${eur((nk[i+'-'+j]||{}).cena)}</td>`:''}<td>${esc(d.pozn||'')}</td></tr>`).join('')}</tbody></table>`).join(''):'<p class="empty">Zatiaľ nezapísané.</p>'}</div>
  <div class="card"><h3>Servisná história stroja</h3>${(m.servis||[]).length?`<ul class="tl">${[...m.servis].sort((a,b)=>String(b.datum).localeCompare(a.datum)).map(h=>`<li><span class="d">${dfmt(h.datum)}</span><span>${h.druh?`<span class="tag">${esc(h.druh)}</span> `:''}${esc(h.druh&&String(h.text).startsWith(h.druh+' – ')?String(h.text).slice(h.druh.length+3).replace(/^./,c=>c.toUpperCase()):h.text)}</span></li>`).join('')}</ul>`:'<p class="empty">Zatiaľ nezapísaná.</p>'}</div>`;
