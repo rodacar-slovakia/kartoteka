@@ -196,6 +196,8 @@ function firm(f){
  ${f.pilot?'':'<p class="note">Zatiaľ základná karta z evidencie STK. Úplné údaje (štítky, diely, CP, história) doplní Claude.</p>'}</div>
  <h3>Stroje</h3><div class="grid">${(f.stroje||[]).map((m,i)=>{const s=(!m.stk_do&&rocny(m))||stk(m.stk_do);
   return `<a class="mach" href="#s-${esc(f.id)}-${i}">${m.stitok&&m.stitok.id?img(m.stitok.id,'Štítok','th'):'<span class="th">bez fotky štítku</span>'}<span><b>${esc(m.nazov)}</b><br><span class="sub">${esc([m.pohon,m.vc?'v. č. '+m.vc:'',m.rok].filter(Boolean).join(' · '))}</span><br><span class="pill ${s.c}">${esc(s.t)}</span></span></a>`}).join('')}</div>
+ ${(f.dokumenty||[]).length?`<div class="card"><h3>Dokumenty firmy</h3><p class="sub">Dokumenty, ktoré sa nedali priradiť ku konkrétnemu stroju.</p>${dokTab(f.dokumenty)}</div>`:''}
+ ${(f.fotky||[]).length?`<div class="card"><h3>Fotky firmy</h3><div class="gal">${f.fotky.map(p=>`<figure>${img(p.id,p.popis,'zz')}<figcaption>${esc(p.popis||'')}</figcaption></figure>`).join('')}</div></div>`:''}
  ${(f.cp||[]).length?`<div class="card"><h3>Cenové ponuky firmy</h3><p class="sub">Ponuky, ktoré sa nedali priradiť ku konkrétnemu stroju. Stav je odhad podľa e-mailov.</p>${cpTab(f.cp)}</div>`:''}
  <div class="card"><h3>História komunikácie</h3>${H.length?`<ul class="tl">${H.map(h=>`<li><span class="d">${dfmt(h.datum)}</span><span>${h.smer==='in'?'<span class="in">Prišlo: </span>':''}${esc(h.text)}${h.stroj?` <span class="tag">${esc(h.stroj)}</span>`:''}</span></li>`).join('')}</ul>`:'<p class="empty">Zatiaľ bez záznamov.</p>'}
  ${canEdit?`<form class="add" id="addH"><input type="date" name="d" required value="${new Date().toISOString().slice(0,10)}"><input name="t" required placeholder="Nový záznam, napr. Telefonát – chce STK v januári"><button class="btn p">Pridať</button></form>`:''}</div>`;
@@ -230,7 +232,7 @@ function mach(f,i){
 
 function shrink(file){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):ko(),'image/jpeg',.8);URL.revokeObjectURL(im.src)};im.onerror=ko;im.src=URL.createObjectURL(file)})}
 function alert2(t){stav.textContent=t}
-function dopl(f){const X=DOPL[f.id]||{},D=X.stroje;if(X.cp)f={...f,cp:X.cp};if(!D)return f;return{...f,stroje:(f.stroje||[]).map((m,i)=>{const x=D[i];if(!x||x.nazov!==m.nazov)return m;const{nazov,...r}=x;return{...m,...r}})}}
+function dopl(f){const X=DOPL[f.id]||{},D=X.stroje;if(X.cp)f={...f,cp:X.cp};if(X.dokumenty)f={...f,dokumenty:X.dokumenty};if(X.fotky)f={...f,fotky:X.fotky};if(!D)return f;return{...f,stroje:(f.stroje||[]).map((m,i)=>{const x=D[i];if(!x||x.nazov!==m.nazov)return m;const{nazov,...r}=x;return{...m,...r}})}}
 function refresh(){FIRMY=RAW.map(dopl);
  const st=FIRMY.flatMap(f=>f.stroje||[]),bad=st.filter(m=>stk(m.stk_do).c==='bad').length,warn=st.filter(m=>stk(m.stk_do).c==='warn').length;
  stav.textContent=`${FIRMY.length} firiem · ${st.length} strojov · ${bad} po termíne · ${warn} do 30 dní`;route()}
