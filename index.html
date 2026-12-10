@@ -89,6 +89,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <button data-f="bad">STK po termíne</button>
     <button data-f="warn">STK do 30 dní</button>
     <button data-f="rs">Ročný servis</button>
+    <button data-f="zak">Rozpracované zákazky</button>
   </div>
 </div>
 <main id="app"></main>
@@ -165,7 +166,15 @@ const img=(id,alt,cls)=>id&&(window.FOTO||{})[id]?`<img class="${cls||''}" src="
 
 function hay(f){return norm([f.nazov,f.poznamka,(f.emaily||[]).join(' '),...(f.stroje||[]).flatMap(m=>[m.nazov,m.vc,m.typ,...(m.diely||[]).flatMap(d=>[d.nazov,d.kod])])].join(' '))}
 
+const ZST={'rozpracovaná':'no','hotová':'warn','na fakturáciu':'warn','vyfakturovaná':'ok','ukončená':'ok'};
+const dni=s=>s?Math.round((today-new Date(s+'T00:00:00'))/864e5):0;
+function zakPill(z){if(z.presunut)return'<span class="pill bad">Presunúť na externý disk</span>';const c=(z.stav||'rozpracovaná')==='rozpracovaná'&&dni(z.od)>30?'warn':(ZST[z.stav]||'no');return `<span class="pill ${c}">${esc(z.stav||'rozpracovaná')}</span>`}
+function zakTab(L,sF){return `<table class="stack"><thead><tr>${sF?'<th>Firma</th>':''}<th>Zákazka</th><th>Od</th><th>Dní</th><th>Stav</th></tr></thead><tbody>${L.map(([f,z])=>`<tr>${sF?`<td><a href="#f-${esc(f.id)}">${esc(f.nazov)}</a></td>`:''}<td>${esc(z.nazov)}${z.stroj?` <span class="tag">${esc(z.stroj)}</span>`:''}</td><td>${dfmt(z.od)}</td><td class="n">${z.stav==='ukončená'?'':dni(z.od)}</td><td>${zakPill(z)}${z.ukoncene?`<br><span class="sub">ukončená ${dfmt(z.ukoncene)}</span>`:''}</td></tr>`).join('')}</tbody></table>`}
+const openZ=()=>FIRMY.flatMap(f=>(f.zakazky||[]).filter(z=>z.stav!=='ukončená').map(z=>[f,z])).sort((a,b)=>String(a[1].od).localeCompare(b[1].od));
+function zakList(){const t=norm(q.value.trim()),L=openZ().filter(([f,z])=>!t||norm(f.nazov+' '+z.nazov).includes(t));
+ app.innerHTML=L.length?`<div class="card"><h3>Rozpracované zákazky (${L.length})</h3><p class="sub">Podľa priečinka Rozpracované na ploche. Po fakturácii presunúť priečinok na externý disk (do roku ukončenia).</p>${zakTab(L,1)}</div>`:'<p class="empty">Žiadne rozpracované zákazky.</p>'}
 function list(){
+ if(flt==='zak'){zakList();return}
  const t=norm(q.value.trim());
  let L=FIRMY.filter(f=>!t||hay(f).includes(t));
  if(flt==='bad')L=L.filter(f=>worst(f).c==='bad');
@@ -199,6 +208,7 @@ function firm(f){
  ${(f.dokumenty||[]).length?`<div class="card"><h3>Dokumenty firmy</h3><p class="sub">Dokumenty, ktoré sa nedali priradiť ku konkrétnemu stroju.</p>${dokTab(f.dokumenty)}</div>`:''}
  ${(f.fotky||[]).length?`<div class="card"><h3>Fotky firmy</h3><div class="gal">${f.fotky.map(p=>`<figure>${img(p.id,p.popis,'zz')}<figcaption>${esc(p.popis||'')}</figcaption></figure>`).join('')}</div></div>`:''}
  ${(f.cp||[]).length?`<div class="card"><h3>Cenové ponuky firmy</h3><p class="sub">Ponuky, ktoré sa nedali priradiť ku konkrétnemu stroju. Stav je odhad podľa e-mailov.</p>${cpTab(f.cp)}</div>`:''}
+ ${(f.zakazky||[]).length?`<div class="card"><h3>Zákazky</h3>${zakTab([...f.zakazky].sort((a,b)=>String(b.od).localeCompare(a.od)).map(z=>[f,z]),0)}</div>`:''}
  <div class="card"><h3>História komunikácie</h3>${H.length?`<ul class="tl">${H.map(h=>`<li><span class="d">${dfmt(h.datum)}</span><span>${h.smer==='in'?'<span class="in">Prišlo: </span>':''}${esc(h.text)}${h.stroj?` <span class="tag">${esc(h.stroj)}</span>`:''}</span></li>`).join('')}</ul>`:'<p class="empty">Zatiaľ bez záznamov.</p>'}
  ${canEdit?`<form class="add" id="addH"><input type="date" name="d" required value="${new Date().toISOString().slice(0,10)}"><input name="t" required placeholder="Nový záznam, napr. Telefonát – chce STK v januári"><button class="btn p">Pridať</button></form>`:''}</div>`;
  const fm=document.getElementById('addH');
@@ -235,7 +245,7 @@ function alert2(t){stav.textContent=t}
 function dopl(f){const X=DOPL[f.id]||{},D=X.stroje;if(X.cp)f={...f,cp:X.cp};if(X.dokumenty)f={...f,dokumenty:X.dokumenty};if(X.fotky)f={...f,fotky:X.fotky};if(!D)return f;return{...f,stroje:(f.stroje||[]).map((m,i)=>{const x=D[i];if(!x||x.nazov!==m.nazov)return m;const{nazov,...r}=x;return{...m,...r}})}}
 function refresh(){FIRMY=RAW.map(dopl);
  const st=FIRMY.flatMap(f=>f.stroje||[]),bad=st.filter(m=>stk(m.stk_do).c==='bad').length,warn=st.filter(m=>stk(m.stk_do).c==='warn').length;
- stav.textContent=`${FIRMY.length} firiem · ${st.length} strojov · ${bad} po termíne · ${warn} do 30 dní`;route()}
+ stav.textContent=`${FIRMY.length} firiem · ${st.length} strojov · ${bad} po termíne · ${warn} do 30 dní · ${openZ().length} rozpracovaných zákaziek`;route()}
 
 function route(){
  const h=location.hash.slice(1);let m;
