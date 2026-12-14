@@ -58,10 +58,10 @@ dt{color:var(--muted)}dd{margin:0;font-weight:500}
 .gal img{width:200px;height:150px;object-fit:cover;border-radius:8px;display:block;cursor:zoom-in}
 .gal figcaption{font-size:13px;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:15px}
-table.dl{table-layout:fixed}table.dl col.a{width:30%}table.dl col.b{width:16%}table.dl col.c{width:14%}table.dl col.d{width:11%}
+table.dl{table-layout:fixed}table.dl col.a{width:26%}table.dl col.b{width:16%}table.dl col.c{width:14%}table.dl col.d{width:11%}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--muted);font-weight:600}
-td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td.n .sub{white-space:normal;font-size:12px}
 .tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .tl li{display:grid;grid-template-columns:96px 1fr;gap:10px}
 .tl li>span:last-child{overflow-wrap:anywhere}
@@ -75,7 +75,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .zoom.on{display:flex}
 form.add{display:grid;grid-template-columns:140px 1fr auto;gap:8px}
 @media(max-width:640px){table.dl{table-layout:auto}.hero{grid-template-columns:1fr}form.add{grid-template-columns:1fr}.tl li{grid-template-columns:1fr;gap:0}
-table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted)}.stack td:empty{display:none}}
+table{font-size:13px}table.dl{table-layout:auto}table.dl colgroup{display:none}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -191,6 +191,11 @@ function dokTab(L){if(!L||!L.length)return'<p class="empty">Zatiaľ nič.</p>';c
  return `<table class="stack"><thead><tr><th>Druh</th><th>Dokument</th><th>Dátum</th><th>Súbory</th></tr></thead><tbody>${S.map(d=>`<tr><td><span class="tag">${esc(d.typ||'Iné')}</span></td><td>${esc(d.nazov)}</td><td>${dfmt(d.datum)}</td><td>${d.pdf&&(window.DOKY||{})[d.pdf]?`<a class="btn" href="#" data-dok="${esc(d.pdf)}" data-n="${esc(fnm(d.nazov))}.pdf">PDF</a> `:''}${d.docx&&(window.DOKY||{})[d.docx]?`<a class="btn" href="#" data-dok="${esc(d.docx)}" data-n="${esc(fnm(d.nazov))}.docx">Word</a>`:''}</td></tr>`).join('')}</tbody></table>`}
 const pdfA=id=>id&&(window.DOKY||{})[id]?` <a href="#" data-dok="${esc(id)}" data-n="cenova_ponuka.pdf">PDF</a>`:'';
 function cpTab(L){return L&&L.length?`<table class="stack"><thead><tr><th>Dátum</th><th>Ponuka</th><th>Suma bez DPH</th><th>Stav</th></tr></thead><tbody>${[...L].sort((a,b)=>String(b.datum).localeCompare(a.datum)).map(c=>`<tr><td>${dfmt(c.datum)}</td><td>${esc(c.popis)}${pdfA(c.pdf)}</td><td class="n">${eur(c.suma)}</td><td>${esc(c.stav||'')}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Zatiaľ žiadna.</p>'}
+function doplnit(f,m){
+ const s='!!! POZOR – DOPLNENIE KARTOTÉKY !!! '+f.nazov+(m?' – '+m.nazov:'');
+ const b=['=== DOPLNENIE ONLINE KARTOTÉKY RODACAR ===','Tento e-mail nie je objednávka ani správa pre zákazníka.','Je určený pre Claude na zaradenie do KARTOTÉKY.','','Firma: '+f.nazov,'Stroj: '+(m?m.nazov+(m.vc?' (v. č. '+m.vc+')':''):'celá firma'),'Kód karty: '+f.id+(m?' / stroj '+(f.stroje||[]).indexOf(m):''),'','Čo doplniť / poznámka:','','','Prílohy: (fotky, PDF alebo Word priložte k e-mailu)','==='].join('\r\n');
+ return `<a class="btn p" href="${esc('mailto:servis@rodacar.sk?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b))}">+ Doplniť</a>`;
+}
 function firm(f){
  const kont=(f.kontakty||[]).map(k=>`<li><b>${esc(k.meno)}</b>${k.funkcia?' – '+esc(k.funkcia):''}<br><span class="sub">${esc([k.email,k.tel].filter(Boolean).join(' · '))}</span></li>`).join('');
  const mails=(f.emaily||[]).filter(e=>!(f.kontakty||[]).some(k=>norm(k.email)===norm(e)));
@@ -202,6 +207,7 @@ function firm(f){
  ${f.poznamka?`<p>${esc(f.poznamka)}</p>`:''}
  <h3>Kontakty</h3><ul>${kont}${mails.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>
  ${f.posl_upozornenie?`<p class="sub">Posledné upozornenie na STK: ${dfmt(f.posl_upozornenie)}</p>`:''}
+ <p style="margin-top:10px">${doplnit(f)} <span class="sub">pošle e-mail na doplnenie karty firmy</span></p>
  ${f.pilot?'':'<p class="note">Zatiaľ základná karta z evidencie STK. Úplné údaje (štítky, diely, CP, história) doplní Claude.</p>'}</div>
  <h3>Stroje</h3><div class="grid">${(f.stroje||[]).map((m,i)=>{const s=(!m.stk_do&&rocny(m))||stk(m.stk_do);
   return `<a class="mach" href="#s-${esc(f.id)}-${i}">${m.stitok&&m.stitok.id?img(m.stitok.id,'Štítok','th'):'<span class="th">bez fotky štítku</span>'}<span><b>${esc(m.nazov)}</b><br><span class="sub">${esc([m.pohon,m.vc?'v. č. '+m.vc:'',m.rok].filter(Boolean).join(' · '))}</span><br><span class="pill ${s.c}">${esc(s.t)}</span></span></a>`}).join('')}</div>
@@ -226,12 +232,12 @@ function mach(f,i){
  <div class="hero" style="margin-top:12px">${m.stitok&&m.stitok.id?`<div>${img(m.stitok.id,'Typový štítok','zz')}<p class="sub">Typový štítok</p></div>`:`<div class="noimg">Fotka štítku zatiaľ chýba${canEdit?' – pridajte ju nižšie':''}</div>`}
  <div><dl>${info.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>
  <h3 style="margin-top:14px">STK a revízia LPG</h3><dl><dt>STK</dt><dd><span class="pill ${s.c}">${esc(s.t)}</span>${last(m,/STK/)?`<br><span class="sub">Posledná kontrola: ${dfmt(last(m,/STK/))}</span>`:''}</dd>${l?`<dt>Revízia LPG</dt><dd><span class="pill ${l.c}">${esc(l.t.replace('STK','LPG'))}</span>${last(m,/LPG/)?`<br><span class="sub">Posledná revízia: ${dfmt(last(m,/LPG/))}</span>`:''}</dd>`:''}${rocny(m)?`<dt>Ročný servis</dt><dd><span class="pill ${rocny(m).c}">${esc(rocny(m).t)}</span><br><span class="sub">12 mesiacov od posledného servisu alebo STK (ak nie sú, od poslednej návštevy)</span></dd>`:''}</dl>
- ${m.poznamka?`<p class="note" style="margin-top:10px">${esc(m.poznamka)}</p>`:''}</div></div></div>
+ ${m.poznamka?`<p class="note" style="margin-top:10px">${esc(m.poznamka)}</p>`:''}<p style="margin-top:10px">${doplnit(f,m)} <span class="sub">pošle e-mail na doplnenie tohto stroja</span></p></div></div></div>
  <div class="card"><h3>Fotky</h3>${(m.fotky||[]).length?`<div class="gal">${m.fotky.map(p=>`<figure>${img(p.id,p.popis,'zz')}<figcaption>${esc(p.popis||'')}</figcaption></figure>`).join('')}</div>`:'<p class="empty">Žiadne ďalšie fotky.</p>'}
  ${canEdit&&assets?`<div class="row" style="margin-top:8px"><label class="btn">Pridať fotku<input type="file" accept="image/*" id="up" hidden></label><label><input type="checkbox" id="asSt" style="width:auto"> je to štítok</label><span class="sub" id="upS"></span></div>`:''}</div>
  <div class="card"><h3>Dokumenty</h3>${dokTab(m.dokumenty)}${(m.protokoly||[]).length?`<p class="sub" style="margin:12px 0 0">Súbory na PC:</p><ul>${m.protokoly.map(p=>`<li>${esc(p.nazov)}<br><span class="path">${esc(String(p.cesta||'').replace(/^STK\\(20\d\d)\\/,'STK archív\\$1\\'))}</span></li>`).join('')}</ul>`:'<p class="empty">Zatiaľ nič.</p>'}</div>
  <div class="card"><h3>Cenové ponuky</h3>${cpTab(m.cp)}</div>
- <div class="card"><h3>Náhradné diely a náplne</h3>${kats.length?kats.map(k=>`<p style="margin:10px 0 4px"><b>${esc(k)}</b></p><table class="stack dl"><colgroup><col class="a"><col class="b"><col class="c"><col class="d">${canEdit?'<col class="d">':''}<col></colgroup><thead><tr><th>Diel</th><th>Kód</th><th>Kde objednať</th><th>Cena v CP</th>${canEdit?'<th>Nákup</th>':''}<th>Pozn.</th></tr></thead><tbody>${m.diely.map((d,j)=>[d,j]).filter(([d])=>(d.kat||'Iné')===k).map(([d,j])=>`<tr><td>${esc(d.nazov)}${d.mnozstvo?` <span class="sub">(${esc(d.mnozstvo)})</span>`:''}</td><td>${esc(d.kod||'')}</td><td>${esc(d.dodavatel||'')}</td><td class="n">${eur(d.cena_cp)}</td>${canEdit?`<td class="n">${eur((nk[i+'-'+j]||{}).cena)}</td>`:''}<td>${esc(d.pozn||'')}</td></tr>`).join('')}</tbody></table>`).join(''):'<p class="empty">Zatiaľ nezapísané.</p>'}</div>
+ <div class="card"><h3>Náhradné diely a náplne</h3>${kats.length?kats.map(k=>`<p style="margin:10px 0 4px"><b>${esc(k)}</b></p><table class="stack dl"><colgroup><col class="a"><col class="b"><col class="c"><col class="d"><col class="d"><col></colgroup><thead><tr><th>Diel</th><th>Kód</th><th>Kde objednať</th><th>Cena v CP</th><th>Nákupná cena</th><th>Pozn.</th></tr></thead><tbody>${m.diely.map((d,j)=>[d,j]).filter(([d])=>(d.kat||'Iné')===k).map(([d,j])=>`<tr><td>${esc(d.nazov)}${d.mnozstvo?` <span class="sub">(${esc(d.mnozstvo)})</span>`:''}</td><td>${esc(d.kod||'')}</td><td>${esc(d.dodavatel||'')}</td><td class="n">${eur(d.cena_cp)}</td><td class="n">${eur(d.nakup!=null?d.nakup:(nk[i+'-'+j]||{}).cena)}${d.nakup_zdroj?`<br><span class="sub">${esc(d.nakup_zdroj)}</span>`:''}</td><td>${esc(d.pozn||'')}</td></tr>`).join('')}</tbody></table>`).join(''):'<p class="empty">Zatiaľ nezapísané.</p>'}</div>
  <div class="card"><h3>Servisná história stroja</h3>${(m.servis||[]).length?`<ul class="tl">${[...m.servis].sort((a,b)=>String(b.datum).localeCompare(a.datum)).map(h=>`<li><span class="d">${dfmt(h.datum)}</span><span>${h.druh?`<span class="tag">${esc(h.druh)}</span> `:''}${esc(h.druh&&String(h.text).startsWith(h.druh+' – ')?String(h.text).slice(h.druh.length+3).replace(/^./,c=>c.toUpperCase()):h.text)}</span></li>`).join('')}</ul>`:'<p class="empty">Zatiaľ nezapísaná.</p>'}</div>`;
  const up=document.getElementById('up');
  if(up)up.onchange=async()=>{const file=up.files[0];if(!file)return;const st=document.getElementById('upS');st.textContent='Zmenšujem a nahrávam…';
