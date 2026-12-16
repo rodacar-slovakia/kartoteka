@@ -6,6 +6,8 @@ Posledná zmena: 12.12.2026
 - Nič sa nezverejní bez súhlasu admina. Najprv diskusia, potom tvorba.
 - Do repozitára len texty, skripty a nastavenia. MP4, fotky so ŠPZ, tvárami alebo menami zákazníkov sem nepatria (repo je verejné).
 - Texty pred použitím skontrolovať skillom ludsky-text.
+- Služby vždy celým názvom: „Školenia obsluhy“ (nie „Školenia“). Oleje Mobil zatiaľ nie.
+- Hotové videá: PC → Plocha\RODACAR CLAUDE SERVIS\VIDEO MARKETING\<rok-mesiac téma>\
 - Formát: MP4 na výšku 1080×1920 (Reels, TikTok, Shorts).
 
 ## Účty
@@ -31,6 +33,13 @@ Ponaučenie: ukážka reálnej opravy funguje lepšie ako všeobecná reklama.
 ## Nástroje
 - Hlas: ElevenLabs zatiaľ nie – videá len s textom (titulky).
 - Hudba: Flow Music (flowmusic.app, admin prihlásený) – Claude napíše prompt pre „Producer“.
+
+## Video: výmena motora DESTA (16.12.2026)
+- Fotky od admina (13 ks, WhatsApp), príbeh: nefunkčný motor (porucha + opotrebenie) → motor z druhej DESTA. Bez času opravy, bez mena zákazníka.
+- Reel 22 s + celý postup 57 s, 9:16, logo z hlavičky CP, záverečná karta s kontaktmi (bez olejov Mobil). Rozmazaný banner EQUIPMENT a značky v pozadí.
+- Skript: skripty/render.py, scenáre: skripty/vymena-motora-desta/video1.json, video2.json (fotky nie sú v repe).
+- Hudba: Flow Music (stiahnutie cez Claude v Chrome nefunguje, MP3 stiahne admin a nahrá do chatu). Reel = „Power Lift“, postup = „Steel Torque“; hlasitosť -14 LUFS, 3 s fade-out na konci.
+- Stav: schválené 16.12.2026, uložené v VIDEO MARKETING\2026-12 Vymena motora DESTA. Na koncovej karte je ešte „Školenia“ (ponechané), skript je už opravený. Nič nezverejnené.
 
 ## Ďalej
 1. Prejsť web a účty cez Claude v Chrome (YouTube Studio, TikTok Studio, Meta Business Suite): čo už je, čo funguje, aký štýl.

@@ -1,0 +1,15 @@
+{"scenes":[
+{"img":"foto/04.jpg","dur":3.5,"text":"Výmena motora na VZV DESTA","zoom":[1.18,1.0],"c0":[0.55,0.55]},
+{"img":"foto/01.jpg","dur":4.5,"step":"KROK 1","text":"Nefunkčný motor ide von","zoom":[1.0,1.1],"c0":[0.5,0.5],"c1":[0.45,0.45],"blur":[[960,50,1080,140],[975,320,1090,410],[0,30,60,240]]},
+{"img":"foto/02.jpg","dur":4.0,"step":"KROK 1","text":"Prázdny motorový priestor","zoom":[1.0,1.1],"c0":[0.5,0.35]},
+{"img":"foto/05.jpg","dur":4.5,"step":"KROK 2","text":"Náhradný motor z druhej DESTA","zoom":[1.0,1.08],"c0":[0.35,0.5],"blur":[[730,160,930,660]]},
+{"img":"foto/06.jpg","dur":4.0,"step":"KROK 2","text":"Kontrola pred demontážou","zoom":[1.08,1.0],"c0":[0.5,0.45]},
+{"img":"foto/12.jpg","dur":4.5,"step":"KROK 3","text":"Motor ide von","zoom":[1.0,1.08],"c0":[0.4,0.5]},
+{"img":"foto/10.jpg","dur":4.0,"step":"KROK 3","text":"Druhý stroj bez motora","zoom":[1.08,1.0],"c0":[0.5,0.4]},
+{"img":"foto/13.jpg","dur":4.0,"step":"KROK 4","text":"Kontrola motora","zoom":[1.0,1.1],"c0":[0.55,0.45]},
+{"img":"foto/03.jpg","dur":4.0,"step":"KROK 4","text":"Príprava na montáž","zoom":[1.08,1.0],"c0":[0.5,0.45]},
+{"img":"foto/08.jpg","dur":4.5,"step":"KROK 5","text":"Montáž do stroja","zoom":[1.1,1.0],"c0":[0.45,0.4]},
+{"img":"foto/09.jpg","dur":4.0,"step":"KROK 5","text":"Zapojenie, palivo, hadice","zoom":[1.0,1.1],"c0":[0.45,0.35]},
+{"img":"foto/11.jpg","dur":5.0,"step":"KROK 6","text":"Chladič na mieste. Pripravená na štart.","zoom":[1.12,1.0],"c0":[0.5,0.45]},
+{"endcard":true,"dur":6.0}
+]}
