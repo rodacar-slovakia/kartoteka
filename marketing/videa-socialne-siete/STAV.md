@@ -39,7 +39,19 @@ Ponaučenie: ukážka reálnej opravy funguje lepšie ako všeobecná reklama.
 - Reel 22 s + celý postup 57 s, 9:16, logo z hlavičky CP, záverečná karta s kontaktmi (bez olejov Mobil). Rozmazaný banner EQUIPMENT a značky v pozadí.
 - Skript: skripty/render.py, scenáre: skripty/vymena-motora-desta/video1.json, video2.json (fotky nie sú v repe).
 - Hudba: Flow Music (stiahnutie cez Claude v Chrome nefunguje, MP3 stiahne admin a nahrá do chatu). Reel = „Power Lift“, postup = „Steel Torque“; hlasitosť -14 LUFS, 3 s fade-out na konci.
-- Stav: schválené 16.12.2026, uložené v VIDEO MARKETING\2026-12 Vymena motora DESTA. Na koncovej karte je ešte „Školenia“ (ponechané), skript je už opravený. Nič nezverejnené.
+- Stav: schválené 16.12.2026, uložené v VIDEO MARKETING\2026-12 Vymena motora DESTA. Na koncovej karte je ešte „Školenia“ (ponechané), skript je už opravený.
+- ZVEREJNENÉ 16.12.2026: reel 22 s na Instagram + Facebook (Meta Business Suite), TikTok, YouTube Shorts („Výmena motora na VZV DESTA | RODACAR Slovakia“). Claude pripravil v Chrome, admin klikol na zverejnenie.
+- Čaká: dlhšia verzia (postup 57 s) – zverejniť neskôr; o pár dní pozrieť štatistiky.
+
+## Zverejňovanie (postup)
+- Bez Postizu (Postiz nemá bezplatný plán). Meta Business Suite (IG+FB), TikTok Studio, YouTube Studio cez Claude v Chrome; Claude vyplní, admin klikne na zverejnenie.
+- Nahrávanie cez prehliadač max. 3,8 MB → nahrávať zmenšenú kópiu (2-pass x264 ~1,2 Mb/s, overiť SSIM).
+- Odkazy: VIDEO MARKETING\\ODKAZY (.url).
+
+## Návrhy na profily (zatiaľ nerobené)
+- Profilová fotka na IG/FB/YT/TikTok má staré logo s olejcar.sk a Mobil → nahradiť novým modrým logom.
+- TikTok: meno „Admin RODACAR SLOVAKIA“ → „RODACAR Slovakia“, odkaz na rodacar-slovakia.sk (nie olejcar.sk), telefón v bio.
+- IG: používateľské meno zatiaľ nemeniť; Highlights neskôr.
 
 ## Ďalej
 1. Prejsť web a účty cez Claude v Chrome (YouTube Studio, TikTok Studio, Meta Business Suite): čo už je, čo funguje, aký štýl.
