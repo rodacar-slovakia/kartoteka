@@ -41,7 +41,7 @@ Ponaučenie: ukážka reálnej opravy funguje lepšie ako všeobecná reklama.
 - Hudba: Flow Music (stiahnutie cez Claude v Chrome nefunguje, MP3 stiahne admin a nahrá do chatu). Reel = „Power Lift“, postup = „Steel Torque“; hlasitosť -14 LUFS, 3 s fade-out na konci.
 - Stav: schválené 16.12.2026, uložené v VIDEO MARKETING\2026-12 Vymena motora DESTA. Na koncovej karte je ešte „Školenia“ (ponechané), skript je už opravený.
 - ZVEREJNENÉ 16.12.2026: reel 22 s na Instagram + Facebook (Meta Business Suite), TikTok, YouTube Shorts („Výmena motora na VZV DESTA | RODACAR Slovakia“). Claude pripravil v Chrome, admin klikol na zverejnenie.
-- Čaká: dlhšia verzia (postup 57 s) – zverejniť neskôr; o pár dní pozrieť štatistiky.
+- Dlhšia verzia (postup 57 s) sa NEBUDE zverejňovať nikde (rozhodnutie admina 16.12.2026). Štatistiky zatiaľ nesledovať.
 
 ## Zverejňovanie (postup)
 - Bez Postizu (Postiz nemá bezplatný plán). Meta Business Suite (IG+FB), TikTok Studio, YouTube Studio cez Claude v Chrome; Claude vyplní, admin klikne na zverejnenie.
