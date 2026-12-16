@@ -17,7 +17,22 @@ Presné názvy ostatných účtov: doplniť.
   Hlas ElevenLabs „Tomáš H“ (voice ID 4t8KB4zQBYNMJ6SS6Wq2, model eleven_multilingual_v2).
   Render skript sa vtedy neuložil – pri ďalšom videu napísať nanovo a uložiť do skripty/.
 
-## Ďalej (keď bude admin pri PC)
+## Prieskum 15.12.2026 (Meta Business Suite, rok 2026)
+Instagram: 107 príspevkov, 78 sledovateľov. Video z IG ide zároveň aj na FB, YouTube a TikTok (YT a TikTok štatistiky zatiaľ nepozreté).
+Zobrazenia (IG + FB):
+- 05.06. Reel „Pretesnenie a spätná montáž valca zdvihu ramena“ – 488 zobr., 344 divákov, 136× pozreté 3 s → NAJLEPŠÍ (skutočná práca)
+- 30.11. Reel 1 „Všetko pre VZV…“ – FB 360 + IG 108 zobr.
+- 20.03. Reel „Vysokozdvižné vozíky a manipulačná technika“ – 260
+- 23.09. Reel „Všetko pre manipulačnú techniku“ – 162
+- fotky bez textu 15–155
+Priemerná doba pozerania všetkých videí: 4–5 s → rozhoduje prvé 2 s (háčik hneď na začiatku).
+Ponaučenie: ukážka reálnej opravy funguje lepšie ako všeobecná reklama.
+
+## Nástroje
+- Hlas: ElevenLabs zatiaľ nie – videá len s textom (titulky).
+- Hudba: Flow Music (flowmusic.app, admin prihlásený) – Claude napíše prompt pre „Producer“.
+
+## Ďalej
 1. Prejsť web a účty cez Claude v Chrome (YouTube Studio, TikTok Studio, Meta Business Suite): čo už je, čo funguje, aký štýl.
 2. Overiť ElevenLabs: slovenčina a spotreba kreditov na 1 video.
 3. Overiť Postiz (samostatný účet RODACAR): pripojenie účtov a či ukazuje štatistiky.
