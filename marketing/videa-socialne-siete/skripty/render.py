@@ -34,6 +34,23 @@ def wrap(draw, text, f, maxw):
     return lines
 
 
+def caption_plain(text, step=None):
+    """Titulok bez pozadia: modrý text s bielym obrysom (na svetlý podklad), poznámka menším písmom."""
+    img = Image.new('RGBA', (W, 700), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    f = font(84)
+    lines = wrap(d, text, f, W - 160)
+    y = 700 - 104 * len(lines) - 20
+    for i, ln in enumerate(lines):
+        d.text(((W - d.textlength(ln, font=f)) / 2, y + i * 104), ln, font=f, fill=BLUE,
+               stroke_width=5, stroke_fill='white')
+    if step:
+        fs = font(46, b'Bold')
+        d.text(((W - d.textlength(step, font=fs)) / 2, y - 80), step, font=fs, fill=(70, 70, 70),
+               stroke_width=4, stroke_fill='white')
+    return np.array(img)
+
+
 def caption_layer(text, step=None):
     """Titulok: modrý pás s bielym textom, voliteľne žltý štítok s krokom."""
     img = Image.new('RGBA', (W, 700), (0, 0, 0, 0))
@@ -97,7 +114,8 @@ def render_photo(sc, path, brand):
     base = H / ch
     z0, z1 = sc.get('zoom', [1.0, 1.08])
     cx0, cy0 = sc.get('c0', [0.5, 0.5]); cx1, cy1 = sc.get('c1', [cx0, cy0])
-    cap = caption_layer(sc['text'], sc.get('step')) if sc.get('text') else None
+    capf = caption_plain if sc.get('plain') else caption_layer
+    cap = capf(sc['text'], sc.get('step')) if sc.get('text') else None
     n = int(round(sc['dur'] * FPS))
     p = ffmpeg_out(path + '.tmp.mp4')
     for i in range(n):
@@ -114,7 +132,7 @@ def render_photo(sc, path, brand):
             ts = i / FPS - 0.15
             a = min(max(ts / 0.35, 0), 1)
             yoff = int((1 - a) * 40)
-            blend(fr, cap, H - 760 + yoff, a)
+            blend(fr, cap, sc.get('cap_y', H - 760) + yoff, a)
         p.stdin.write(fr.tobytes())
     p.stdin.close(); p.wait()
     assert p.returncode == 0

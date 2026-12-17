@@ -43,6 +43,13 @@ Ponaučenie: ukážka reálnej opravy funguje lepšie ako všeobecná reklama.
 - ZVEREJNENÉ 16.12.2026: reel 22 s na Instagram + Facebook (Meta Business Suite), TikTok, YouTube Shorts („Výmena motora na VZV DESTA | RODACAR Slovakia“). Claude pripravil v Chrome, admin klikol na zverejnenie.
 - Dlhšia verzia (postup 57 s) sa NEBUDE zverejňovať nikde (rozhodnutie admina 16.12.2026). Štatistiky zatiaľ nesledovať.
 
+## Video: Vedeli ste, že… o batérii VZV (17.12.2026)
+- Grafika (batéria, počítadlo cyklov) + fotka nádoby na vodu (Walcon), koncová karta „Servis a výmena trakčných batérií“. Hudba Steel Torque. 52 s.
+- Fakty: TVH (1 500 cyklov, každé pripojenie = cyklus, nabíjať pri 20–30 %, raz denne až 5 rokov), OSHA (vodu dolievať po nabití).
+- Admin chcel: pomalšie tempo (text na obrazovke ~0,6–1 s na slovo, po animácii držať obraz), text na fotke BEZ akéhokoľvek pozadia (priamo na predmete, v strede obrazu).
+- Skript: skripty/bateria.py. Uložené: VIDEO MARKETING\2026-12 Vedeli ste bateria.
+- ZVEREJNENÉ 17.12.2026 dopoludnia (admin povolil zverejniť priamo): IG+FB (Meta Business Suite), TikTok (bol v kontrole obsahu), YouTube Shorts.
+
 ## Zverejňovanie (postup)
 - Bez Postizu (Postiz nemá bezplatný plán). Meta Business Suite (IG+FB), TikTok Studio, YouTube Studio cez Claude v Chrome; Claude vyplní, admin klikne na zverejnenie.
 - Nahrávanie cez prehliadač max. 3,8 MB → nahrávať zmenšenú kópiu (2-pass x264 ~1,2 Mb/s, overiť SSIM).
