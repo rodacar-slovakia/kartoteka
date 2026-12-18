@@ -156,7 +156,7 @@ const dfmt=s=>{if(!s)return'';const p=s.split('-');return p.length===3?`${+p[2]}
 const eur=n=>n==null||n===''?'':Number(n).toLocaleString('sk-SK',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 function stk(s){if(!s)return{c:'no',t:'STK neuvedená',k:9};const d=new Date(s+'T00:00:00'),x=Math.round((d-today)/864e5);
  if(x<0)return{c:'bad',t:'STK po termíne ('+dfmt(s)+')',k:0};if(x<=30)return{c:'warn',t:'STK do '+dfmt(s)+' · '+x+' dní',k:1};return{c:'ok',t:'STK do '+dfmt(s),k:2}}
-function worst(f){let w={c:'no',t:'bez stroja',k:9};for(const m of f.stroje||[]){const s=stk(m.stk_do);if(s.k<w.k)w=s}return w}
+function worst(f){const S=f.stroje||[];if(!S.length)return{c:'no',t:f.prenajom?'Náš VZV v prenájme: '+f.prenajom:'bez stroja',k:9};let w=null;for(const m of S){const s=stk(m.stk_do);if(!w||s.k<w.k)w=s}return w}
 const addM=(ym,n)=>{let[y,mo]=String(ym).slice(0,7).split('-').map(Number);mo+=n;y+=Math.floor((mo-1)/12);mo=(mo-1)%12+1;return y+'-'+String(mo).padStart(2,'0')};
 const last=(m,re)=>(m.servis||[]).filter(h=>re.test(h.druh||h.text||'')).map(h=>String(h.datum)).sort().pop()||'';
 function rocny(m){const l=last(m,/Servis|STK|údržb/i)||last(m,/./);if(!l)return null;const d=addM(l,12),x=Math.round((new Date(d+'-01T00:00:00')-today)/864e5);
@@ -249,7 +249,7 @@ function mach(f,i){
 function shrink(file){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):ko(),'image/jpeg',.8);URL.revokeObjectURL(im.src)};im.onerror=ko;im.src=URL.createObjectURL(file)})}
 function alert2(t){stav.textContent=t}
 function dopl(f){const X=DOPL[f.id]||{},D=X.stroje;if(X.cp)f={...f,cp:X.cp};if(X.dokumenty)f={...f,dokumenty:X.dokumenty};if(X.fotky)f={...f,fotky:X.fotky};if(!D)return f;return{...f,stroje:(f.stroje||[]).map((m,i)=>{const x=D[i];if(!x||x.nazov!==m.nazov)return m;const{nazov,...r}=x;return{...m,...r}})}}
-function refresh(){FIRMY=RAW.map(dopl);
+function refresh(){FIRMY=RAW.map(dopl).sort((a,b)=>norm(a.nazov).localeCompare(norm(b.nazov),'sk'));
  const st=FIRMY.flatMap(f=>f.stroje||[]),bad=st.filter(m=>stk(m.stk_do).c==='bad').length,warn=st.filter(m=>stk(m.stk_do).c==='warn').length;
  stav.textContent=`${FIRMY.length} firiem · ${st.length} strojov · ${bad} po termíne · ${warn} do 30 dní · ${openZ().length} rozpracovaných zákaziek`;route()}
 
