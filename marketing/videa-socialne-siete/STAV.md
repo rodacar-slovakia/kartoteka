@@ -57,6 +57,13 @@ Ponaučenie: ukážka reálnej opravy funguje lepšie ako všeobecná reklama.
 - Nové: stmievací efekt na konci (render.render_outro). Efekty striedať: tu 'iris' (kruh). Ďalej v poradí: 'fade', 'blinds', 'zoom'.
 - ZVEREJNENÉ 22.12.2026 (admin povolil hneď po kontrole): IG+FB, TikTok, YouTube Shorts. Uložené VIDEO MARKETING\\2026-12 Zima a VZV.
 
+## Profily sietí – úpravy 22.12.2026
+- Instagram: meno „RODACAR Slovakia | Servis VZV“, nový bio (služby vrátane Školenia obsluhy, Bratislava, 0905 605 880). Odkaz na olejcar.sk v profile ostáva – zmazať sa dá len v mobilnej aplikácii (rieši admin).
+- TikTok: meno „RODACAR Slovakia – servis VZV“, nový bio (73 znakov). Meno sa dá meniť raz za 7 dní.
+- YouTube: popis doplnený o školenia obsluhy, zimné kontroly a kontakt (limit 1000 znakov – vypadla všeobecná veta o technickej bezpečnostnej kontrole). K existujúcim kľúčovým slovám pridané: VZV, opravy VZV, STK VZV, revízia LPG, prenájom VZV, predaj VZV, retrak, školenie obsluhy VZV, Bratislava. Kľúčové slová o olejoch ostali.
+- Profilová fotka: návrhy A (biela) a B (modrá) z vektorizovaného loga CP – skripty v profilova-fotka/. Čaká na výber admina.
+- Olej Mobil: eshop olejcar.sk už len katalóg; predaj pôjde cez novú podstránku webu (plánovaný upgrade webu).
+
 ## Zverejňovanie (postup)
 - Bez Postizu (Postiz nemá bezplatný plán). Meta Business Suite (IG+FB), TikTok Studio, YouTube Studio cez Claude v Chrome; Claude vyplní, admin klikne na zverejnenie.
 - Nahrávanie cez prehliadač max. 3,8 MB → nahrávať zmenšenú kópiu (2-pass x264 ~1,2 Mb/s, overiť SSIM).
