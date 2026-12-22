@@ -50,6 +50,13 @@ Ponaučenie: ukážka reálnej opravy funguje lepšie ako všeobecná reklama.
 - Skript: skripty/bateria.py. Uložené: VIDEO MARKETING\2026-12 Vedeli ste bateria.
 - ZVEREJNENÉ 17.12.2026 dopoludnia (admin povolil zverejniť priamo): IG+FB (Meta Business Suite), TikTok (bol v kontrole obsahu), YouTube Shorts.
 
+## Video: Zima a vysokozdvižný vozík (22.12.2026)
+- Grafika + sneh, fakty: Toyota (−20 °C → 55 % kapacity olovenej batérie), Crown (studená batéria – nabíjanie môže skončiť predčasne), vlastné CP a leták zimnej servisnej kontroly. 56 s.
+- Hudba: Flow Music „Winter Ready“, fade-out 3 s na konci.
+- Nové: logo hore = modrý piktogram VZV + modrý nápis z hlavičky CP (render.brand_layer).
+- Nové: stmievací efekt na konci (render.render_outro). Efekty striedať: tu 'iris' (kruh). Ďalej v poradí: 'fade', 'blinds', 'zoom'.
+- ZVEREJNENÉ 22.12.2026 (admin povolil hneď po kontrole): IG+FB, TikTok, YouTube Shorts. Uložené VIDEO MARKETING\\2026-12 Zima a VZV.
+
 ## Zverejňovanie (postup)
 - Bez Postizu (Postiz nemá bezplatný plán). Meta Business Suite (IG+FB), TikTok Studio, YouTube Studio cez Claude v Chrome; Claude vyplní, admin klikne na zverejnenie.
 - Nahrávanie cez prehliadač max. 3,8 MB → nahrávať zmenšenú kópiu (2-pass x264 ~1,2 Mb/s, overiť SSIM).

@@ -73,15 +73,20 @@ def caption_layer(text, step=None):
 
 
 def brand_layer():
-    """Biely štítok s logom hore."""
+    """Biely štítok hore: modrý piktogram VZV + logo z hlavičky CP."""
+    vzv = Image.open(LOGO_VZV).convert('RGB')
+    vh = 96
+    vzv = vzv.resize((int(vzv.width * vh / vzv.height), vh), Image.LANCZOS)
     lg = Image.open(LOGO_TXT).convert('RGBA')
-    s = 600 / lg.width
-    lg = lg.resize((600, int(lg.height * s)), Image.LANCZOS)
+    lw = 560
+    lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
+    pw = vzv.width + lw + 90
     img = Image.new('RGBA', (W, 220), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    x0 = (W - 660) // 2
-    d.rounded_rectangle([x0, 60, x0 + 660, 60 + lg.height + 40], 26, fill=(255, 255, 255, 235))
-    img.alpha_composite(lg, (x0 + 30, 80))
+    x0 = (W - pw) // 2
+    d.rounded_rectangle([x0, 50, x0 + pw, 50 + vh + 30], 26, fill=(255, 255, 255, 240))
+    img.paste(vzv, (x0 + 25, 65))
+    img.alpha_composite(lg, (x0 + 45 + vzv.width, 65 + (vh - lg.height) // 2))
     return np.array(img)
 
 
@@ -198,3 +203,38 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+def render_outro(png, dur, path, effect='iris', out_len=1.8):
+    """Koncová karta: najprv drží, posledných out_len s stmievanie. Efekty (striedať): 'iris' (zmenšujúci sa kruh),
+    'fade' (stmavnutie), 'blinds' (pásy zhora nadol), 'zoom' (priblíženie + stmavnutie)."""
+    base = cv2.imread(png)
+    n = int(round(dur * FPS)); k0 = n - int(round(out_len * FPS))
+    yy, xx = np.mgrid[0:H, 0:W]
+    dist = np.sqrt((xx - W / 2) ** 2 + (yy - H / 2) ** 2).astype(np.float32)
+    rmax = float(dist.max())
+    p = ffmpeg_out(path + '.tmp.mp4')
+    for i in range(n):
+        if i < k0:
+            fr = base if i >= 12 else cv2.convertScaleAbs(base, alpha=i / 12)   # krátky nábeh
+        else:
+            t = (i - k0) / max(n - k0 - 1, 1)
+            e = t * t * (3 - 2 * t)
+            if effect == 'iris':
+                r = rmax * (1 - e)
+                m = np.clip(r - dist, 0, 1)[..., None]
+                fr = (base * m).astype(np.uint8)
+            elif effect == 'blinds':
+                fr = base.copy(); band = H // 12
+                for b in range(12):
+                    hcut = int(band * e)
+                    fr[b * band:b * band + hcut] = 0
+            elif effect == 'zoom':
+                s = 1 + 0.25 * e
+                M = np.float32([[s, 0, W / 2 * (1 - s)], [0, s, H / 2 * (1 - s)]])
+                fr = cv2.convertScaleAbs(cv2.warpAffine(base, M, (W, H)), alpha=1 - e)
+            else:
+                fr = cv2.convertScaleAbs(base, alpha=1 - e)
+        p.stdin.write(fr.tobytes())
+    p.stdin.close(); p.wait(); assert p.returncode == 0
+    os.rename(path + '.tmp.mp4', path)
