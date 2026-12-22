@@ -61,7 +61,7 @@ Ponaučenie: ukážka reálnej opravy funguje lepšie ako všeobecná reklama.
 - Instagram: meno „RODACAR Slovakia | Servis VZV“, nový bio (služby vrátane Školenia obsluhy, Bratislava, 0905 605 880). Odkaz na olejcar.sk v profile ostáva – zmazať sa dá len v mobilnej aplikácii (rieši admin).
 - TikTok: meno „RODACAR Slovakia – servis VZV“, nový bio (73 znakov). Meno sa dá meniť raz za 7 dní.
 - YouTube: popis doplnený o školenia obsluhy, zimné kontroly a kontakt (limit 1000 znakov – vypadla všeobecná veta o technickej bezpečnostnej kontrole). K existujúcim kľúčovým slovám pridané: VZV, opravy VZV, STK VZV, revízia LPG, prenájom VZV, predaj VZV, retrak, školenie obsluhy VZV, Bratislava. Kľúčové slová o olejoch ostali.
-- Profilová fotka: návrhy A (biela) a B (modrá) z vektorizovaného loga CP – skripty v profilova-fotka/. Čaká na výber admina.
+- Profilová fotka (22.12.2026, nasadená na YouTube, TikTok a Instagram): biely kruhový odznak – hore po oblúku „Rodacar Slovakia s.r.o.“ (písmo z CP, bez čiarky, bodky v s.r.o. okrúhle), v strede pôvodný 3D VZV z CP (zväčšený EDSR, opravený len spodok zadného kolesa vľavo), dole po oblúku „Vysokozdvižné vozíky a manipulačná technika“, po bokoch 3D matice (otvor jemne do modra). Skript profilova-fotka/badge.py. Facebook zatiaľ nie.
 - Olej Mobil: eshop olejcar.sk už len katalóg; predaj pôjde cez novú podstránku webu (plánovaný upgrade webu).
 
 ## Zverejňovanie (postup)
